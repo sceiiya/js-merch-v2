@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import AdminLayout from '../../components/AdminLayout';
+import PageMeta from '../../seo/PageMeta';
 import { getClients, updateClientStatus } from '../../store';
 import { formatDate } from '../../utils/format';
 
@@ -53,6 +54,12 @@ export default function AdminClients() {
 
   return (
     <AdminLayout>
+      <PageMeta
+        title="Customers"
+        description="Activate or deactivate JS Merch customer accounts and review pending registrations."
+        path="/admin/clients"
+        robots="noindex,nofollow"
+      />
       <h1 className="mb-6 text-3xl font-bold text-[#245D1E]">Customers</h1>
       <section className="mb-8">
         <h2 className="mb-3 text-xl font-semibold text-stone-800">Pending / inactive clients</h2>

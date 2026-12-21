@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { getClientAuth, logoutClient, updateClientPassword, refreshClientAuth } from '../store';
+import BrandLogo from './BrandLogo';
 import Modal from './Modal';
 
 export default function ClientHeader() {
@@ -37,19 +38,25 @@ export default function ClientHeader() {
 
   return (
     <>
-      <nav className="sticky top-0 z-40 bg-stone-900 text-white shadow-md">
+      <header className="sticky top-0 z-40 bg-stone-900 text-white shadow-md">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
-          <Link to="/" className="text-xl font-bold tracking-wide text-[#81d179]">
-            JS Merch
+          <Link to="/" aria-label="JS Merch catalog">
+            <BrandLogo />
           </Link>
           <button
             type="button"
             className="rounded border border-white/30 px-3 py-1 text-sm md:hidden"
             onClick={() => setMenuOpen((open) => !open)}
+            aria-expanded={menuOpen}
+            aria-controls="storefront-nav"
           >
             Menu
           </button>
-          <div className={`${menuOpen ? 'flex' : 'hidden'} absolute left-0 right-0 top-full flex-col gap-3 bg-stone-900 px-4 py-4 md:static md:flex md:flex-row md:items-center md:bg-transparent md:p-0`}>
+          <nav
+            id="storefront-nav"
+            aria-label="Storefront"
+            className={`${menuOpen ? 'flex' : 'hidden'} absolute left-0 right-0 top-full flex-col gap-3 bg-stone-900 px-4 py-4 md:static md:flex md:flex-row md:items-center md:bg-transparent md:p-0`}
+          >
             <Link to="/" className="hover:text-[#81d179]">Products</Link>
             <Link to="/cart" className="hover:text-[#81d179]">Cart</Link>
             <div className="relative">
@@ -74,9 +81,9 @@ export default function ClientHeader() {
                 </div>
               ) : null}
             </div>
-          </div>
+          </nav>
         </div>
-      </nav>
+      </header>
 
       <Modal
         open={passOpen}

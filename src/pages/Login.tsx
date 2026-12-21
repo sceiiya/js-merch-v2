@@ -1,5 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router';
+import AuthShell from '../components/AuthShell';
+import PageMeta from '../seo/PageMeta';
 import { loginClient } from '../store';
 
 export default function Login() {
@@ -24,7 +26,12 @@ export default function Login() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center px-4">
+    <AuthShell>
+      <PageMeta
+        title="Login"
+        description="Sign in to JS Merch to browse developer apparel and gear, manage your cart, and check out."
+        path="/login"
+      />
       <div className="w-full max-w-sm rounded-xl border border-stone-800/20 bg-stone-100 p-8 shadow-xl">
         <h1 className="mb-6 text-center text-2xl font-bold text-[#245D1E]">LOGIN</h1>
         <form className="space-y-4" onSubmit={handleSubmit}>
@@ -61,6 +68,6 @@ export default function Login() {
           <p>Admin: <Link to="/admin" className="underline">/admin</Link> · admin / admin</p>
         </div>
       </div>
-    </div>
+    </AuthShell>
   );
 }

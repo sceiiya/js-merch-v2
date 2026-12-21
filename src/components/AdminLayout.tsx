@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { NavLink, useNavigate } from 'react-router';
 import { getAdminAuth, logoutAdmin } from '../store';
+import BrandLogo from './BrandLogo';
 
 const links = [
   { to: '/admin/dashboard', label: 'Dashboard' },
@@ -23,11 +24,16 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-screen bg-[#81d179] md:flex">
       <aside className="w-full bg-[#1d4a18] p-4 text-white md:fixed md:inset-y-0 md:w-72">
-        <p className="text-2xl font-bold">DJS Admin</p>
-        <p className="mt-1 text-sm text-[#81d179]">{auth.admin?.UserFullName}</p>
-        <p className="text-xs uppercase tracking-wide text-white/70">{auth.admin?.UserPosition}</p>
+        <header>
+          <BrandLogo
+            wordmarkClassName="text-2xl font-bold text-white"
+            label="DJS Admin"
+          />
+          <p className="mt-2 text-sm text-[#81d179]">{auth.admin?.UserFullName}</p>
+          <p className="text-xs uppercase tracking-wide text-white/70">{auth.admin?.UserPosition}</p>
+        </header>
         <hr className="my-4 border-white/20" />
-        <nav className="flex flex-col gap-2">
+        <nav aria-label="Admin" className="flex flex-col gap-2">
           {links.map((link) => (
             <NavLink
               key={link.to}
@@ -58,7 +64,12 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
           Log out
         </button>
       </aside>
-      <main className="flex-1 p-4 md:ml-72 md:p-8">{children}</main>
+      <div className="flex min-h-screen flex-1 flex-col md:ml-72">
+        <main className="flex-1 p-4 md:p-8">{children}</main>
+        <footer className="px-4 py-4 text-center text-sm text-[#245D1E] md:px-8">
+          JS Merch admin
+        </footer>
+      </div>
     </div>
   );
 }

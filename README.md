@@ -9,6 +9,7 @@ A modern single-page remake of [JS Merch](https://github.com/sceiiya/js-merch), 
 ### Customer storefront
 - **Registration and login (`/register`, `/login`)** with OTP verification (`/otp`); email delivery is simulated, so the OTP is shown on the verification page
 - **Catalog (`/`):** browse products (login required)
+- **Product detail (`/product/:productId`):** view a product's name, description, price, and stock, then add it to the cart
 - **Cart (`/cart`):** manage items and check out with GCASH or Cash on Delivery, entering delivery address and contact number
 - Protected customer routes redirect to `/login` when not signed in
 

@@ -1,5 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router';
+import AuthShell from '../../components/AuthShell';
+import PageMeta from '../../seo/PageMeta';
 import { loginAdmin } from '../../store';
 
 export default function AdminLogin() {
@@ -22,9 +24,15 @@ export default function AdminLogin() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center px-4">
+    <AuthShell>
+      <PageMeta
+        title="Admin Login"
+        description="Sign in to the JS Merch admin dashboard to manage products, orders, customers, and staff access."
+        path="/admin"
+        robots="noindex,nofollow"
+      />
       <div className="w-full max-w-sm rounded-xl bg-white p-6 shadow-xl">
-        <p className="mb-4 text-center font-semibold text-[#245D1E]">LOGIN ADMIN ACCESS</p>
+        <h1 className="mb-4 text-center font-semibold text-[#245D1E]">LOGIN ADMIN ACCESS</h1>
         <form className="space-y-4" onSubmit={handleSubmit}>
           <input
             value={username}
@@ -47,6 +55,6 @@ export default function AdminLogin() {
           Demo: admin / admin · <Link to="/login" className="underline">Customer login</Link>
         </p>
       </div>
-    </div>
+    </AuthShell>
   );
 }
