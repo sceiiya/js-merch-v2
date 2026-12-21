@@ -1,22 +1,65 @@
 # JS Merch V2
 
-Modern remake of [JS Merch](https://github.com/sceiiya/js-merch), a CRUD ecommerce demo originally built with PHP and MySQL.
+A modern single-page remake of [JS Merch](https://github.com/sceiiya/js-merch), a CRUD e-commerce demo originally built with PHP and MySQL. The catalog, cart, checkout, customer accounts, OTP verification, and the admin dashboard all persist in the browser with `localStorage`.
 
-This version is a static single-page app ready for Vercel. Catalog, cart, checkout, customer accounts, OTP verification, and the DJS Admin dashboard all persist in the browser with `localStorage`.
+**Live demo:** https://js-merch-v2.vercel.app
 
-## Demo accounts
+## Key Features
 
-- Customer: `Jayfourth` / `Jaypass`
-- Admin: `admin` / `admin` at `/admin`
+### Customer storefront
+- **Registration and login (`/register`, `/login`)** with OTP verification (`/otp`); email delivery is simulated, so the OTP is shown on the verification page
+- **Catalog (`/`):** browse products (login required)
+- **Cart (`/cart`):** manage items and check out with GCASH or Cash on Delivery, entering delivery address and contact number
+- Protected customer routes redirect to `/login` when not signed in
 
-New registrations show the OTP on the verification page because email delivery is simulated.
+### Admin dashboard (`/admin`)
+- Separate admin login
+- **Dashboard (`/admin/dashboard`):** CSV reports (product and sales) and **Reset Demo Data** to restore the original seed records
+- **Manage listings (`/admin/listing`)**, **orders (`/admin/orders`)**, **clients (`/admin/clients`)**, and **colleagues (`/admin/colleague`)**
+- **Grant admin access (`/admin/give-access`)**
+
+### Compatibility
+- Legacy `.php` URLs (`/login.php`, `/register.php`, `/OTP.php`, `/index.php`, `/cart.php`, `/admin/give_admin_access`) redirect to their new routes
+
+## Demo Accounts
+
+| Area | Username | Password |
+|------|----------|----------|
+| Customer | `Jayfourth` | `Jaypass` |
+| Admin (`/admin`) | `admin` | `admin` |
+
+## Tech Stack
+
+- React 19 + TypeScript
+- Vite
+- Tailwind CSS v4 (`@tailwindcss/vite`)
+- React Router
+- `localStorage` store pre-seeded with demo data
+- oxlint for linting
+- Deployed on Vercel (SPA rewrites via `vercel.json`)
+
+## Local Development
+
+Requires Node.js 18+ and pnpm.
+
+```bash
+git clone https://github.com/sceiiya/js-merch-v2.git
+cd js-merch-v2
+git checkout prime
+
+pnpm install
+pnpm dev
+```
 
 ## Scripts
 
-```bash
-pnpm install
-pnpm dev
-pnpm build
-```
+| Script | Command | Description |
+|--------|---------|-------------|
+| `pnpm dev` | `vite` | Start the development server |
+| `pnpm build` | `tsc -b && vite build` | Type-check and build to `dist/` |
+| `pnpm preview` | `vite preview` | Preview the production build |
+| `pnpm lint` | `oxlint` | Run the linter |
 
-Use **Reset Demo Data** on the admin dashboard to restore the original seed records.
+## Environment Variables
+
+None required.
