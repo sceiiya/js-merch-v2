@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import ClientHeader from '../components/ClientHeader';
 import Modal from '../components/Modal';
+import StorefrontShell from '../components/StorefrontShell';
+import PageMeta from '../seo/PageMeta';
 import { clearCart, createOrder, getCart, getClientAuth, removeFromCart, updateCartQuantity } from '../store';
 import { formatPeso, productImageSrc } from '../utils/format';
 
@@ -55,9 +56,15 @@ export default function Cart() {
   }
 
   return (
-    <div className="min-h-screen">
-      <ClientHeader />
+    <StorefrontShell>
+      <PageMeta
+        title="Cart"
+        description="Review your JS Merch cart, update quantities, and check out with GCASH or cash on delivery."
+        path="/cart"
+        robots="noindex,follow"
+      />
       <div className="mx-auto mt-10 w-[92%] max-w-5xl rounded-xl bg-white p-4 shadow-lg md:p-6">
+        <h1 className="mb-4 text-3xl font-bold text-[#245D1E]">Your Cart</h1>
         {items.length === 0 ? (
           <p className="py-10 text-center text-stone-600">Your cart is empty.</p>
         ) : (
@@ -219,6 +226,6 @@ export default function Cart() {
           </div>
         </div>
       </Modal>
-    </div>
+    </StorefrontShell>
   );
 }

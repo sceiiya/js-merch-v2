@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import AdminLayout from '../../components/AdminLayout';
+import PageMeta from '../../seo/PageMeta';
 import { getSystemUsers, updateSystemUserActivity } from '../../store';
 import { formatDate } from '../../utils/format';
 
@@ -13,6 +14,12 @@ export default function AdminColleague() {
 
   return (
     <AdminLayout>
+      <PageMeta
+        title="Colleagues"
+        description="Manage JS Merch admin colleagues, access status, and staff accounts."
+        path="/admin/colleague"
+        robots="noindex,nofollow"
+      />
       <h1 className="mb-4 text-3xl font-bold text-[#245D1E]">My Colleagues</h1>
       <div className="overflow-x-auto rounded-xl bg-white shadow">
         <table className="w-full min-w-[720px] text-left">

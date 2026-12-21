@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Navigate } from 'react-router';
 import AdminLayout from '../../components/AdminLayout';
 import Modal from '../../components/Modal';
+import PageMeta from '../../seo/PageMeta';
 import { addSystemUser, getAdminAuth, usernameAdminExists } from '../../store';
 import type { SystemUser } from '../../types';
 
@@ -50,8 +51,14 @@ export default function AdminAccess() {
 
   return (
     <AdminLayout>
+      <PageMeta
+        title="Add New Admin"
+        description="Grant JS Merch admin access to a manager, supervisor, or co-founder."
+        path="/admin/give-access"
+        robots="noindex,nofollow"
+      />
       <div className="mx-auto max-w-md rounded-xl bg-white p-6 shadow">
-        <p className="mb-4 text-center font-semibold text-[#245D1E]">ADD NEW ADMIN</p>
+        <h1 className="mb-4 text-center font-semibold text-[#245D1E]">ADD NEW ADMIN</h1>
         <div className="space-y-3">
           <input value={name} onChange={(event) => setName(event.target.value)} placeholder="Full Name" className="w-full rounded border px-3 py-2" />
           <input value={username} onChange={(event) => setUsername(event.target.value)} placeholder="Username" className="w-full rounded border px-3 py-2" />

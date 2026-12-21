@@ -1,4 +1,5 @@
 import AdminLayout from '../../components/AdminLayout';
+import PageMeta from '../../seo/PageMeta';
 import {
   downloadCSV,
   exportClientsCSV,
@@ -24,6 +25,12 @@ export default function AdminDashboard() {
 
   return (
     <AdminLayout>
+      <PageMeta
+        title="Admin Dashboard"
+        description="JS Merch admin dashboard with product, sales, and customer reports plus demo data reset."
+        path="/admin/dashboard"
+        robots="noindex,nofollow"
+      />
       <h1 className="mb-6 text-3xl font-bold text-[#245D1E]">Admin Dashboard</h1>
       <div className="mb-8 grid gap-4 sm:grid-cols-3">
         <div className="rounded-xl bg-white p-5 shadow">

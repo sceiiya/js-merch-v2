@@ -1,4 +1,5 @@
 import AdminLayout from '../../components/AdminLayout';
+import PageMeta from '../../seo/PageMeta';
 import { getOrders } from '../../store';
 import { formatDate, formatPeso } from '../../utils/format';
 
@@ -7,6 +8,12 @@ export default function AdminOrders() {
 
   return (
     <AdminLayout>
+      <PageMeta
+        title="Sales Orders"
+        description="Review JS Merch sales orders, payment methods, quantities, and purchase dates."
+        path="/admin/orders"
+        robots="noindex,nofollow"
+      />
       <h1 className="mb-4 text-3xl font-bold text-[#245D1E]">List of Sales</h1>
       <div className="overflow-x-auto rounded-xl bg-white shadow">
         <table className="w-full min-w-[800px] text-left">

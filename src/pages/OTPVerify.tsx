@@ -1,5 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router';
+import AuthShell from '../components/AuthShell';
+import PageMeta from '../seo/PageMeta';
 import { getPendingOTPClient, regenerateOTP, verifyOTP } from '../store';
 
 export default function OTPVerify() {
@@ -32,7 +34,13 @@ export default function OTPVerify() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center px-4">
+    <AuthShell>
+      <PageMeta
+        title="Verify OTP"
+        description="Verify your JS Merch account with the one-time password sent to your email."
+        path="/otp"
+        robots="noindex,nofollow"
+      />
       <div className="w-full max-w-sm rounded-xl border border-stone-800/20 bg-stone-100 p-8 shadow-xl">
         <h1 className="mb-4 text-center text-lg font-semibold text-[#245D1E]">
           A One Time Password was sent to your email. Please verify here.
@@ -59,6 +67,6 @@ export default function OTPVerify() {
           </button>
         </p>
       </div>
-    </div>
+    </AuthShell>
   );
 }

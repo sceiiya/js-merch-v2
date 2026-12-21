@@ -1,5 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router';
+import AuthShell from '../components/AuthShell';
+import PageMeta from '../seo/PageMeta';
 import { addClient, setPendingOTP, usernameExists } from '../store';
 
 export default function Register() {
@@ -32,7 +34,12 @@ export default function Register() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center px-4 py-10">
+    <AuthShell>
+      <PageMeta
+        title="Register"
+        description="Create a JS Merch account to shop developer apparel and gear, save your cart, and check out."
+        path="/register"
+      />
       <div className="w-full max-w-sm rounded-xl border border-stone-800/20 bg-stone-100 p-8 shadow-xl">
         <h1 className="mb-6 text-center text-2xl font-bold text-[#245D1E]">REGISTER</h1>
         <form className="space-y-4" onSubmit={handleSubmit}>
@@ -61,6 +68,6 @@ export default function Register() {
           Already registered? <Link to="/login" className="font-semibold text-[#245D1E] underline">Login here</Link>
         </p>
       </div>
-    </div>
+    </AuthShell>
   );
 }

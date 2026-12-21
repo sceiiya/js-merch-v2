@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import AdminLayout from '../../components/AdminLayout';
+import PageMeta from '../../seo/PageMeta';
 import Modal from '../../components/Modal';
 import { addProduct, archiveProduct, getActiveProducts, getAdminAuth, getProductById, updateProduct } from '../../store';
 import type { Product } from '../../types';
@@ -103,6 +104,12 @@ export default function AdminListing() {
 
   return (
     <AdminLayout>
+      <PageMeta
+        title="Product Listing"
+        description="Manage the JS Merch catalog: list, modify, and archive developer apparel and gear."
+        path="/admin/listing"
+        robots="noindex,nofollow"
+      />
       <div className="mb-4 flex items-center justify-between">
         <h1 className="text-3xl font-bold text-[#245D1E]">Product Listing</h1>
         <button type="button" onClick={openAdd} className="rounded-md bg-[#245D1E] px-4 py-2 text-white">

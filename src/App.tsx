@@ -8,6 +8,7 @@ import Register from './pages/Register';
 import OTPVerify from './pages/OTPVerify';
 import Home from './pages/Home';
 import Cart from './pages/Cart';
+import ProductDetail from './pages/ProductDetail';
 
 import AdminLogin from './pages/admin/AdminLogin';
 import AdminDashboard from './pages/admin/AdminDashboard';
@@ -56,6 +57,14 @@ function App() {
           }
         />
         <Route path="/index.php" element={<Navigate to="/" replace />} />
+        <Route
+          path="/product/:productId"
+          element={
+            <ProtectedRoute>
+              <ProductDetail />
+            </ProtectedRoute>
+          }
+        />
         <Route
           path="/cart"
           element={

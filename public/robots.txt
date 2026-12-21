@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+Disallow: /admin/dashboard
+Disallow: /admin/listing
+Disallow: /admin/orders
+Disallow: /admin/clients
+Disallow: /admin/colleague
+Disallow: /admin/give-access
+Disallow: /otp
+
+Sitemap: https://js-merch-v2.vercel.app/sitemap.xml
